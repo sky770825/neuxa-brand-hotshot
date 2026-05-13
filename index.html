@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灼熱鍋殿 — 頂級和牛鍋物</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0d0d;
+      --charcoal: #1a1512;
+      --red: #c0392b;
+      --red-dark: #922b21;
+      --gold: #d4a843;
+      --gold-light: #e8c06a;
+      --cream: #f5efe6;
+      --white: #ffffff;
+      --gray: #888;
+      --border: #2a1f1a;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--charcoal);
+      color: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(26,21,18,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px; font-weight: 900;
+      color: var(--gold); text-decoration: none; letter-spacing: 0.1em;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--red); color: var(--white) !important;
+      padding: 9px 22px; border-radius: 4px;
+      font-size: 13px !important; font-weight: 600 !important;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1551218372-a8789b81b253?w=1920&q=80') center/cover no-repeat;
+      opacity: 0.4;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.5) 60%, transparent 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 560px;
+      padding: 0 48px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212,168,67,0.15);
+      color: var(--gold); border: 1px solid rgba(212,168,67,0.3);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 2px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(44px, 7vw, 80px);
+      font-weight: 900; line-height: 1.1;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 16px; color: rgba(245,239,230,0.6);
+      font-weight: 300; margin-bottom: 36px; line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-red {
+      background: var(--red); color: var(--white);
+      padding: 14px 32px; border-radius: 4px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1.5px solid var(--gold); color: var(--gold);
+      padding: 14px 32px; border-radius: 4px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(212,168,67,0.1); }
+
+    /* MARQUEE */
+    .marquee-strip { background: var(--red); padding: 12px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 60px; animation: marquee 25s linear infinite; white-space: nowrap; }
+    .marquee-strip span { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* PHILOSOPHY */
+    .philosophy { padding: 120px 48px; background: var(--charcoal); }
+    .philosophy-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .philosophy-text .eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .philosophy-text h2 { font-family: 'Noto Serif TC', serif; font-size: 36px; font-weight: 700; color: var(--white); margin-bottom: 20px; line-height: 1.3; }
+    .philosophy-text p { color: rgba(245,239,230,0.6); font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
+    .philosophy-img img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; }
+
+    /* MENU */
+    .menu-section { background: var(--black); padding: 120px 48px; }
+    .section-header { max-width: 1100px; margin: 0 auto 64px; text-align: center; }
+    .section-header .eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-header h2 { font-family: 'Noto Serif TC', serif; font-size: 36px; font-weight: 700; color: var(--white); }
+    .menu-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .menu-card { background: var(--charcoal); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
+    .menu-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .menu-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .menu-card-body { padding: 24px; }
+    .menu-badge { display: inline-block; background: rgba(192,57,43,0.2); color: var(--red); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; margin-bottom: 10px; }
+    .menu-card h3 { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .menu-card p { font-size: 13px; color: rgba(245,239,230,0.5); margin-bottom: 16px; line-height: 1.6; }
+    .menu-price { font-size: 20px; font-weight: 700; color: var(--gold); }
+    .menu-price small { font-size: 12px; font-weight: 400; color: var(--gray); margin-left: 4px; }
+
+    /* EXPERIENCE */
+    .experience { background: var(--red); padding: 80px 48px; }
+    .experience-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    .exp-item h3 { font-family: 'Noto Serif TC', serif; font-size: 48px; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+    .exp-item p { font-size: 13px; color: rgba(255,255,255,0.7); letter-spacing: 0.1em; }
+
+    /* LOCATIONS */
+    .locations { padding: 120px 48px; background: var(--charcoal); }
+    .locations-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .location-card { background: var(--black); border: 1px solid var(--border); border-radius: 8px; padding: 40px 32px; }
+    .location-badge { display: inline-block; background: rgba(212,168,67,0.15); color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; margin-bottom: 20px; }
+    .location-card h3 { font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+    .location-card p { font-size: 14px; color: rgba(245,239,230,0.5); margin-bottom: 6px; }
+    .location-status { margin-top: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    /* CTA */
+    .cta-band { background: linear-gradient(135deg, rgba(192,57,43,0.2) 0%, rgba(192,57,43,0.05) 100%); border-top: 1px solid rgba(192,57,43,0.3); border-bottom: 1px solid rgba(192,57,43,0.3); padding: 100px 48px; text-align: center; }
+    .cta-band h2 { font-family: 'Noto Serif TC', serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; color: var(--white); margin-bottom: 16px; }
+    .cta-band p { color: rgba(245,239,230,0.6); font-size: 16px; margin-bottom: 40px; }
+
+    /* FOOTER */
+    footer { background: var(--black); padding: 64px 48px 32px; border-top: 1px solid var(--border); }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { font-size: 26px; display: inline-block; margin-bottom: 16px; }
+    .footer-brand p { font-size: 13px; color: rgba(245,239,230,0.4); line-height: 1.8; max-width: 280px; }
+    .footer-col h4 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: rgba(245,239,230,0.4); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12px; color: rgba(245,239,230,0.3); }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 24px; }
+      .philosophy-inner { grid-template-columns: 1fr; gap: 40px; }
+      .menu-grid, .locations-grid { grid-template-columns: 1fr; }
+      .experience-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">灼熱鍋殿</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">品牌精神</a></li>
+    <li><a href="#menu">鍋物套餐</a></li>
+    <li><a href="#locations">據點</a></li>
+    <li><a href="#reservation" class="nav-cta">線上訂位</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">★ 日本 A5 和牛專門</div>
+    <h1>肉的哲學<br>在於<span>火候</span></h1>
+    <p class="hero-sub">以日本三大和牛為核心，日式淺淥呈現肉質原味。<br>每一份套餐，都是一場頂級的味覺儀式。</p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn-red">線上訂位</a>
+      <a href="#menu" class="btn-ghost">查看套餐</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>★ A5 日本和牛 &nbsp;&nbsp;★ 宮崎・和牛 &nbsp;&nbsp;★ 浅淥鍋物 &nbsp;&nbsp;★ 預約制 &nbsp;&nbsp;★ 全程桌邊服務 &nbsp;&nbsp;★ 限量供應</span>
+    <span>★ A5 日本和牛 &nbsp;&nbsp;★ 宮崎・和牛 &nbsp;&nbsp;★ 浅淥鍋物 &nbsp;&nbsp;★ 預約制 &nbsp;&nbsp;★ 全程桌邊服務 &nbsp;&nbsp;★ 限量供應</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-inner">
+    <div class="philosophy-text">
+      <p class="eyebrow">品牌精神</p>
+      <h2>肉的哲學<br>在於<span style="color:var(--gold)">火候</span></h2>
+      <p>我們相信，最好的食材不需要複雜的調味。以日式淺淥（昆布湯底）為基底，讓 A5 和牛在最純粹的環境中展現本質。</p>
+      <p>全程由受過日本訓練的料理職人桌邊服務，精準控溫 72°C 的昆布高湯，8 秒涮出的和牛，油花均勻、入口即化。</p>
+      <p>套餐依肉品分級定價，從 Prime 到 A5，全程透明。</p>
+    </div>
+    <div class="philosophy-img">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="日式和牛火鍋">
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="experience-inner">
+    <div class="exp-item"><h3>8</h3><p>秒標準涮肉時間</p></div>
+    <div class="exp-item"><h3>72°C</h3><p>昆布湯溫控</p></div>
+    <div class="exp-item"><h3>3</h3><p>大和牛產地輪替</p></div>
+    <div class="exp-item"><h3>A5</h3><p>最高和牛等級</p></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <p class="eyebrow">精選套餐</p>
+    <h2>和牛鍋物套餐</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80" alt="A5和牛套餐">
+      <div class="menu-card-body">
+        <span class="menu-badge">旗艦</span>
+        <h3>A5 日本和牛套餐</h3>
+        <p>宮崎 A5 肩小腿、鹿兒島 A5 肩三角、近江 A5 肩五花，三產地和牛一次品嘗</p>
+        <div class="menu-price">NT$ 2,280 <small>/ 人</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80" alt="Prime牛小排">
+      <div class="menu-card-body">
+        <span class="menu-badge">人氣</span>
+        <h3>Prime 牛小排套餐</h3>
+        <p>美國 Prime 牛小排，乾式熟成 21 天，炭火慢烤切片搭配昆布湯底</p>
+        <div class="menu-price">NT$ 1,480 <small>/ 人</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=80" alt="海鮮盛合">
+      <div class="menu-card-body">
+        <span class="menu-badge">限定</span>
+        <h3>海鮮鍋物套餐</h3>
+        <p>廣島牡蠣、野生大明蝦、青甘魚，產地直送當日漁獲，限量供應</p>
+        <div class="menu-price">NT$ 1,680 <small>/ 人</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80" alt="伊比利亞豬">
+      <div class="menu-card-body">
+        <span class="menu-badge">新品</span>
+        <h3>伊比利亞豬套餐</h3>
+        <p>西班牙 Bellota 伊比利亞豬，森林野放，油花均勻，清爽不膩</p>
+        <div class="menu-price">NT$ 1,280 <small>/ 人</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="和牛壽喜燒">
+      <div class="menu-card-body">
+        <span class="menu-badge">招牌</span>
+        <h3>和牛壽喜燒套餐</h3>
+        <p>日式壽喜燒醬汁 A5 和牛，沾特製蛋液，濃郁風味雙重享受</p>
+        <div class="menu-price">NT$ 1,980 <small>/ 人</small></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80" alt="職人甜點">
+      <div class="menu-card-body">
+        <span class="menu-badge">附餐</span>
+        <h3>職人甜點</h3>
+        <p>抹茶熔岩蛋糕、手工白玉、紅豆冰淇淋，日式甜點完美收尾</p>
+        <div class="menu-price">NT$ 280 <small>/ 人</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="locations">
+  <div class="locations-grid">
+    <div class="location-card">
+      <span class="location-badge">旗艦店</span>
+      <h3>台北・信義店</h3>
+      <p>台北市信義區忠孝東路五段 68 號</p>
+      <p>捷運市政府站 3 號出口步行 5 分鐘</p>
+      <p>電話：(02) 2758-3388</p>
+      <p>營業：17:30 - 23:00（預約制）</p>
+      <div class="location-status">
+        <span class="status-dot"></span>
+        <span style="color:#4ade80">營業中・最後預約 21:30</span>
+      </div>
+    </div>
+    <div class="location-card">
+      <span class="location-badge">標準店</span>
+      <h3>台北・大安店</h3>
+      <p>台北市大安區仁愛路四段 118 號</p>
+      <p>捷運忠孝敦化站步行 6 分鐘</p>
+      <p>電話：(02) 2775-3388</p>
+      <p>營業：17:30 - 22:30（預約制）</p>
+      <div class="location-status">
+        <span class="status-dot"></span>
+        <span style="color:#4ade80">營業中</span>
+      </div>
+    </div>
+    <div class="location-card">
+      <span class="location-badge">新店</span>
+      <h3>新竹・竹北店</h3>
+      <p>新竹縣竹北市光明六路 128 號</p>
+      <p>高鐵新竹站開車 6 分鐘</p>
+      <p>電話：(03) 657-8838</p>
+      <p>營業：17:00 - 23:00（預約制）</p>
+      <div class="location-status">
+        <span class="status-dot" style="background:#f87171; animation-delay:0.5s"></span>
+        <span style="color:#f87171">籌備中・預計 Q3 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="reservation">
+  <h2>每一口，都是值得等待的</h2>
+  <p>限量供應，建議提前 3 天預約。二人以上即可包廂，全程桌邊服務。</p>
+  <a href="tel:0227583388" class="btn-red">致電訂位：02-2758-3388</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">灼熱鍋殿</a>
+      <p>肉的哲學，在於火候。我們相信最好的食材不需要複雜的調味，用職人技術呈現肉的純粹本質。</p>
+    </div>
+    <div class="footer-col">
+      <h4>套餐</h4>
+      <ul>
+        <li><a href="#">A5 和牛套餐</a></li>
+        <li><a href="#">Prime 牛小排</a></li>
+        <li><a href="#">海鮮套餐</a></li>
+        <li><a href="#">伊比利亞豬</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>服務</h4>
+      <ul>
+        <li><a href="#">線上訂位</a></li>
+        <li><a href="#">包廂預訂</a></li>
+        <li><a href="#">企業包場</a></li>
+        <li><a href="#">禮券</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>聯絡</h4>
+      <ul>
+        <li><a href="tel:0227583388">02-2758-3388</a></li>
+        <li><a href="mailto:info@shabushabu.tw">info@shabushabu.tw</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 灼熱鍋殿 Shabushabu Hall. All rights reserved.</span>
+    <span>台北市信義區忠孝東路五段 68 號</span>
+  </div>
+</footer>
+
+</body>
+</html>
